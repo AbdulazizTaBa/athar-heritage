@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATHAR | أثر — منصة التراث السعودي</title>
+    <!-- Google Fonts: Cairo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ── BACKGROUND & OVERLAYS ── -->
+    <div class="bg-hero">
+        <div class="bg-overlay"></div>
+        <div class="bg-pattern"></div>
+    </div>
+
+    <!-- ── NAVBAR ── -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo-box">
+                <!-- Premium SVG Logo representing an Arabian tent/dune -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="safari-logo">
+                    <path d="M12 2L2 22h20L12 2z"/>
+                    <path d="M12 22V12"/>
+                    <path d="M7 12l5-5 5 5"/>
+                </svg>
+            </div>
+            <span class="brand-en">ATHAR</span>
+            <span class="brand-divider">|</span>
+            <span class="brand-ar">أثر</span>
+        </div>
+    </nav>
+
+    <!-- ── HERO CONTENT ── -->
+    <main class="hero-content">
+        <div class="badge">
+            <span class="dot"></span>
+            منصة التراث السعودي · Saudi Heritage Platform
+        </div>
+
+        <h1 class="hero-title">
+            <span class="title-ar">اكتشف أصالة التراث السعودي</span>
+            <span class="title-en">Discover Saudi Heritage</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+            استكشف التاريخ والحضارة عبر نافذة الذكاء الاصطناعي
+        </p>
+
+        <!-- ── SEARCH BAR ── -->
+        <form class="search-form" id="search-form">
+            <div class="search-input-wrapper">
+                <input type="text" id="search-input" placeholder="ابحث عن منطقة، مَعلَم، أو مدينة..." required>
+                <!-- SVG Icon Search -->
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </div>
+            <button type="submit" class="search-btn">استكشف</button>
+        </form>
+
+        <!-- ── REGIONS (Restricted Scope) ── -->
+        <div class="trending-section">
+            <p class="trending-title">✦ الوجهات الموثقة حصرياً</p>
+            <div class="trending-pills">
+                <button class="pill" data-query="العلا موقع الحجر الأثري">العلا <span>/ AlUla</span></button>
+                <button class="pill" data-query="جدة التاريخية البلد">جدة التاريخية <span>/ Historic Jeddah</span></button>
+                <button class="pill" data-query="الدرعية حي الطريف التاريخي">الدرعية <span>/ Diriyah</span></button>
+                <button class="pill" data-query="واحة الأحساء">الأحساء <span>/ Al-Ahsa Oasis</span></button>
+                <button class="pill" data-query="منطقة حائل الفنون الصخرية">حائل <span>/ Hail Region</span></button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ── AI DASHBOARD OVERLAY ── -->
+    <div id="ai-dashboard-overlay" class="dashboard-overlay hidden">
+        <div class="dashboard-container">
+            <!-- Close Button -->
+            <button id="close-dashboard" class="close-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="state-view">
+                <div class="loader">
+                    <div class="spinner"></div>
+                </div>
+                <h3 class="loader-title">جاري البحث والتحليل...</h3>
+                <p class="loader-subtitle">Grounded by Knowledge Base ✨</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="state-view hidden">
+                <div class="error-icon">⚠️</div>
+                <h3 class="error-title">عذراً</h3>
+                <p id="error-message" class="error-msg">تعذر جلب البيانات.</p>
+                <button id="retry-btn" class="retry-btn">إعادة المحاولة</button>
+            </div>
+
+            <!-- Success State -->
+            <div id="success-state" class="state-view hidden">
+                <div class="ai-header">
+                    <h2 id="ai-title-ar" class="ai-title-ar">الدرعية</h2>
+                    <h3 id="ai-title-en" class="ai-title-en">Diriyah</h3>
+                </div>
+
+                <!-- Split Layout for Overview -->
+                <div class="overview-grid">
+                    <div class="overview-card ar-card" dir="rtl">
+                        <div class="card-header">النظرة التاريخية</div>
+                        <p id="ai-overview-ar" class="card-body"></p>
+                    </div>
+                    <div class="overview-card en-card" dir="ltr">
+                        <div class="card-header">Historical Overview</div>
+                        <p id="ai-overview-en" class="card-body"></p>
+                    </div>
+                </div>
+
+                <!-- Landmarks Grid -->
+                <div class="section-title">المعالم الرئيسية <span>Key Landmarks</span></div>
+                <div id="ai-landmarks" class="landmarks-grid">
+                    <!-- Cards injected via JS -->
+                </div>
+
+                <!-- Tips Grid -->
+                <div class="section-title">نصائح السفر <span>Travel Tips</span></div>
+                <div id="ai-tips" class="tips-grid">
+                    <!-- Cards injected via JS -->
+                </div>
+
+                <!-- Suggestions Section -->
+                <div id="suggestions-wrapper" class="hidden">
+                    <div class="section-title">💡 يمكنك أن تسألني أيضاً عن: <span>Suggested Questions</span></div>
+                    <div id="ai-suggestions" class="suggestions-flex">
+                        <!-- Suggestions injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
